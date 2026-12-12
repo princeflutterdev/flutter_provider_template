@@ -14,6 +14,7 @@ class ApiException implements Exception {
           message: 'Connection timed out. Please check your internet connection.',
         );
       case DioExceptionType.receiveTimeout:
+      case DioExceptionType.transformTimeout:
         return const ApiException(
           message: 'The server took too long to respond. Please try again.',
         );

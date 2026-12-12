@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/widgets/app_shimmer.dart';
 import '../../auth/presentation/auth_provider.dart';
 import '../data/home_repository.dart';
 import 'home_viewmodel.dart';
@@ -53,7 +54,7 @@ class _HomeView extends StatelessWidget {
     ThemeData theme,
   ) {
     if (viewModel.isLoading && viewModel.items.isEmpty) {
-      return const Center(child: CircularProgressIndicator());
+      return const TodoListShimmer();
     }
 
     if (viewModel.errorMessage != null && viewModel.items.isEmpty) {
@@ -91,7 +92,21 @@ class _HomeView extends StatelessWidget {
           return Card(
             child: CheckboxListTile(
               value: item.isCompleted,
-              onChanged: (_) => viewModel.toggleItem(item.id),
+              onChanged: (_) async {
+                await viewModel.toggleItem(item.id);
+                if (!context.mounted) return;
+                final error = viewModel.errorMessage;
+                if (error != null) {
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(
+                        content: Text(error),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                }
+              },
               title: Text(
                 item.title,
                 style: TextStyle(

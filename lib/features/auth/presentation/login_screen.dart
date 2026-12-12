@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/widgets/app_loader.dart';
 import 'auth_provider.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -162,11 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     FilledButton(
                       onPressed: auth.isSubmitting ? null : _submit,
                       child: auth.isSubmitting
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
+                          ? const AppButtonLoader()
                           : const Text('Sign In'),
                     ),
                   ],

@@ -5,6 +5,7 @@ import 'core/network/api_client.dart';
 import 'core/router/app_router.dart';
 import 'core/storage/token_storage.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/app_loader.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/auth/presentation/auth_provider.dart';
 import 'features/home/data/home_repository.dart';
@@ -45,6 +46,17 @@ class MyApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       routerConfig: appRouter.router,
+      builder: (context, child) {
+        final isInitializing = context.select<AuthProvider, bool>(
+          (provider) => provider.isInitializing,
+        );
+        if (isInitializing) {
+          return const Scaffold(
+            body: AppLoader(message: 'Restoring session...'),
+          );
+        }
+        return child ?? const SizedBox.shrink();
+      },
     );
   }
 }

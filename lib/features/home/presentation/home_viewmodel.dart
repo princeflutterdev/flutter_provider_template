@@ -56,16 +56,15 @@ class HomeViewModel extends ChangeNotifier {
     if (index == -1) return;
 
     final previousItems = _items;
+    final nextCompleted = !previousItems[index].isCompleted;
     final updated = List<ItemModel>.from(_items);
-    updated[index] = updated[index].copyWith(
-      isCompleted: !updated[index].isCompleted,
-    );
+    updated[index] = updated[index].copyWith(isCompleted: nextCompleted);
     _items = updated;
     _errorMessage = null;
     notifyListeners();
 
     try {
-      await _repository.toggleItem(id);
+      await _repository.toggleItem(id, isCompleted: nextCompleted);
     } on ApiException catch (e) {
       if (_isDisposed) return;
       _items = previousItems;

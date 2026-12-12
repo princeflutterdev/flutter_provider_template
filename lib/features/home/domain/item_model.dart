@@ -7,11 +7,17 @@ class ItemModel {
   });
 
   factory ItemModel.fromJson(Map<String, dynamic> json) {
+    final id = json['id']?.toString() ?? '';
+    final userId = json['userId']?.toString();
+    final rawSubtitle = json['subtitle'] as String?;
+
     return ItemModel(
-      id: json['id'] as String,
-      title: json['title'] as String,
-      subtitle: json['subtitle'] as String,
-      isCompleted: json['is_completed'] as bool? ?? false,
+      id: id,
+      title: json['title'] as String? ?? '',
+      subtitle: rawSubtitle ??
+          (userId != null ? 'User #$userId • Todo #$id' : 'Todo #$id'),
+      isCompleted:
+          json['completed'] as bool? ?? json['is_completed'] as bool? ?? false,
     );
   }
 
@@ -25,7 +31,7 @@ class ItemModel {
       'id': id,
       'title': title,
       'subtitle': subtitle,
-      'is_completed': isCompleted,
+      'completed': isCompleted,
     };
   }
 
